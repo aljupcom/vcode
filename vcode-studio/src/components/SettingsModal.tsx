@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { StudioSettings, UpdateCheckDto } from "../types";
+import { APP_VERSION } from "../version";
 
 type Category = "appearance" | "editor" | "ai" | "terminal" | "updates" | "shortcuts";
 
@@ -486,21 +487,19 @@ export const SettingsModal: React.FC<Props> = ({
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-[#121725] border border-[#1E2636] flex items-center justify-between gap-3">
                   <div>
-                    <div className="text-sm font-semibold text-white">
-                      vcode Studio Remote Updater
-                    </div>
+                    <div className="text-sm font-semibold text-white">Updates</div>
                     <div className="text-xs text-slate-400 mt-0.5 font-mono">
-                      Repository: github.com/aljupcom/vcode • Installed: v
-                      {updateInfo?.current_version || "1.0.0"}
+                      v{updateInfo?.current_version || APP_VERSION}
+                      {updateInfo?.current_commit ? ` · ${updateInfo.current_commit}` : ""}
                     </div>
                   </div>
                   <button
                     onClick={onCheckUpdates}
                     disabled={checkingUpdate}
-                    className="px-3.5 py-2 rounded-lg bg-[#38BDF8] hover:bg-[#7DD3FC] disabled:opacity-40 text-[#071019] text-xs font-semibold flex items-center gap-1.5 transition"
+                    className="px-3 py-1.5 rounded-lg bg-[#38BDF8] hover:bg-[#7DD3FC] disabled:opacity-40 text-[#071019] text-xs font-semibold flex items-center gap-1.5 transition shrink-0"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${checkingUpdate ? "animate-spin" : ""}`} />
-                    {checkingUpdate ? "Checking..." : "Check for Updates"}
+                    {checkingUpdate ? "Checking..." : "Check"}
                   </button>
                 </div>
 
@@ -519,8 +518,8 @@ export const SettingsModal: React.FC<Props> = ({
                         }`}
                       >
                         {updateInfo.update_available
-                          ? `New update v${updateInfo.latest_version}${updateInfo.latest_commit ? ` (${updateInfo.latest_commit})` : ""} available!`
-                          : `You are up to date (v${updateInfo.current_version}${updateInfo.current_commit ? ` · ${updateInfo.current_commit}` : ""})`}
+                          ? `v${updateInfo.latest_version}${updateInfo.latest_commit ? ` (${updateInfo.latest_commit})` : ""} available`
+                          : "Up to date"}
                       </span>
                       {updateInfo.published_at && (
                         <span className="text-[11px] font-mono text-slate-500">
@@ -536,7 +535,7 @@ export const SettingsModal: React.FC<Props> = ({
                     {updateProgress !== null && (
                       <div className="space-y-1">
                         <div className="flex justify-between text-xs text-[#38BDF8] font-mono">
-                          <span>Downloading update...</span>
+                          <span>Downloading...</span>
                           <span>{updateProgress}%</span>
                         </div>
                         <div className="w-full h-2 rounded-full bg-[#1E2636] overflow-hidden">
@@ -551,10 +550,10 @@ export const SettingsModal: React.FC<Props> = ({
                       <button
                         onClick={() => onInstallUpdate(updateInfo.download_url)}
                         disabled={updateProgress !== null}
-                        className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-[#07110D] text-xs font-semibold flex items-center gap-1.5 transition"
+                        className="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-[#07110D] text-xs font-semibold flex items-center gap-1.5 transition"
                       >
                         <Download className="w-3.5 h-3.5" />
-                        Download & Install v{updateInfo.latest_version}
+                        Install v{updateInfo.latest_version}
                       </button>
                     )}
                   </div>

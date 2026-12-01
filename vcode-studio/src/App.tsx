@@ -9,6 +9,7 @@ import {
   ChevronDown,
   ChevronRight,
   Copy,
+  Download,
   FileCode2,
   FilePlus,
   Folder,
@@ -29,6 +30,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import { APP_VERSION } from "./version";
 import {
   AiProposal,
   ChatAttachment,
@@ -358,9 +360,9 @@ export default function App() {
       const info = await invoke<UpdateCheckDto>("check_for_updates");
       setUpdateInfo(info);
       if (info.update_available) {
-        toast(`Update v${info.latest_version} available!`);
+        toast(`Update v${info.latest_version} ready`);
       } else if (!silent) {
-        toast(`vcode Studio v${info.current_version} is up to date`);
+        toast(`Up to date (v${info.current_version})`);
       }
     } catch (e) {
       if (!silent) setUpdateError(String(e));
@@ -1199,7 +1201,7 @@ export default function App() {
                         }}
                         className="w-full px-3 py-1.5 text-left text-[#38BDF8] hover:bg-[#38BDF8]/18 font-medium"
                       >
-                        Check for Updates...
+                        Check Updates
                       </button>
                       <button
                         onClick={() => {
@@ -1212,7 +1214,7 @@ export default function App() {
                         Keyboard Shortcuts
                       </button>
                       <div className="px-3 py-1.5 text-[11px] text-slate-400 border-t border-[#1E2636] mt-1">
-                        vcode Studio v1.0.0 • github.com/aljupcom/vcode
+                        vcode Studio v{updateInfo?.current_version || APP_VERSION} • github.com/aljupcom/vcode
                       </div>
                     </>
                   )}
@@ -1247,9 +1249,11 @@ export default function App() {
                   setSettingsInitCat("updates");
                   setShowSettings(true);
                 }}
-                className="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/45 text-emerald-300 text-[11px] font-semibold hover:bg-emerald-500/30 transition mr-1"
+                title={`Update to v${updateInfo.latest_version}`}
+                className="h-5 px-2 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[10.5px] leading-none font-semibold hover:bg-emerald-500/30 transition flex items-center gap-1 whitespace-nowrap shrink-0 mr-1"
               >
-                Update v{updateInfo.latest_version}
+                <Download className="w-2.5 h-2.5 shrink-0" />
+                <span>Update v{updateInfo.latest_version}</span>
               </button>
             )}
             <button
