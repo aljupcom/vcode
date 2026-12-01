@@ -357,12 +357,10 @@ export default function App() {
     try {
       const info = await invoke<UpdateCheckDto>("check_for_updates");
       setUpdateInfo(info);
-      if (!silent) {
-        toast(
-          info.update_available
-            ? `Update v${info.latest_version} available!`
-            : `vcode Studio v${info.current_version} is up to date`
-        );
+      if (info.update_available) {
+        toast(`Update v${info.latest_version} available!`);
+      } else if (!silent) {
+        toast(`vcode Studio v${info.current_version} is up to date`);
       }
     } catch (e) {
       if (!silent) setUpdateError(String(e));
@@ -389,11 +387,9 @@ export default function App() {
     }).then((fn) => {
       unlistenUpd = fn;
     });
-    const timer = setTimeout(() => {
-      void handleCheckUpdates(true);
-    }, 4000);
+    // Immediate non-blocking remote update check on startup
+    void handleCheckUpdates(true);
     return () => {
-      clearTimeout(timer);
       unlistenUpd?.();
     };
   }, [handleCheckUpdates]);
