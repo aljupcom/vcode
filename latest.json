@@ -1,8 +1,8 @@
 {
-  "version": "1.0.2",
-  "commit": "b635803",
-  "published_at": "2026-12-01T22:43:00Z",
-  "notes": "vcode Studio v1.0.2 (commit b635803) — Unified app version dynamically from package.json across the entire UI (no stale hardcoded versions), shortened update-check labels, and refined the compact short-height Header Update button (shown only when an update is available).",
+  "version": "1.0.3",
+  "commit": "99a024c",
+  "published_at": "2026-12-01T22:52:00Z",
+  "notes": "vcode Studio v1.0.3 (commit 99a024c) — Fixed live theme switching across the entire IDE Chrome, Monaco Editor, and DiffEditor; added 6 new distinctive themes (Emerald Matrix, Cyberpunk Rose, Amber Forge, Nordic Frost, Dracula Pro, Solarized Paper) for 10 total built-in themes.",
   "download_url": "https://github.com/aljupcom/vcode/releases/latest/download/vcode-studio.exe",
   "installer_url": "https://github.com/aljupcom/vcode/releases/latest/download/vcode-studio-setup.exe"
 }

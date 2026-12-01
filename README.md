@@ -5,8 +5,8 @@
 **Two purpose-built, ultra-fast native Windows IDEs powered by Rust, real-time multi-transport AI streaming, and zero-bloat architecture.**
 
 <p>
-  <a href="https://github.com/aljupcom/vcode/releases/tag/v1.0.2">
-    <img src="https://img.shields.io/badge/vcode_Studio-v1.0.2_(b635803)-6366f1?style=for-the-badge&logo=rust&logoColor=white" alt="vcode Studio v1.0.2" />
+  <a href="https://github.com/aljupcom/vcode/releases/tag/v1.0.3">
+    <img src="https://img.shields.io/badge/vcode_Studio-v1.0.3_(99a024c)-6366f1?style=for-the-badge&logo=rust&logoColor=white" alt="vcode Studio v1.0.3" />
   </a>
   <a href="https://github.com/aljupcom/vcode/releases/tag/v1.0.0">
     <img src="https://img.shields.io/badge/vcode_Classic-v0.7.2-0ea5e9?style=for-the-badge&logo=rust&logoColor=white" alt="vcode Classic v0.7.2" />
@@ -17,7 +17,7 @@
 
 <p>
   <a href="https://github.com/aljupcom/vcode/releases/latest/download/vcode-studio-setup.exe">
-    <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_vcode_Studio_Setup-v1.0.2_(30.3_MB)-2563eb?style=for-the-badge" alt="Download vcode Studio Setup" />
+    <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_vcode_Studio_Setup-v1.0.3_(30.3_MB)-2563eb?style=for-the-badge" alt="Download vcode Studio Setup" />
   </a>
   <a href="https://github.com/aljupcom/vcode/releases/latest">
     <img src="https://img.shields.io/badge/%F0%9F%9A%80_GitHub_Releases-Latest-1f2937?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Releases" />
@@ -34,16 +34,16 @@
 
 ---
 
-## 🚀 Latest Update — `v1.0.2` · Commit `b635803` (2026-12-01)
+## 🚀 Latest Update — `v1.0.3` · Commit `99a024c` (2026-12-01)
 
 > [!IMPORTANT]
-> **vcode Studio v1.0.2 (`b635803`) is now live!** Unifies the application version dynamically across the entire UI, shortens update-check labels, and adds a compact short-height **Update** pill in the header that appears only when a new update is available.
+> **vcode Studio v1.0.3 (`99a024c`) is now live!** Fixes full-IDE live theme switching across Chrome, Explorer, AI Chat, Terminal, Monaco Editor, and DiffEditor, and introduces **6 new hand-crafted themes** (**Emerald Matrix**, **Cyberpunk Rose**, **Amber Forge**, **Nordic Frost**, **Dracula Pro**, and **Solarized Paper**) — 10 total built-in themes!
 
 | Release Asset | Edition | Included Payload | Recommended For | Download |
 | :--- | :--- | :--- | :--- | :---: |
-| **`vcode-studio-setup.exe`** | Modern IDE (`v1.0.2`) | Self-contained GUI Installer + `vcode-studio.exe` + `WebView2Loader.dll` + Uninstaller | **Most Users (Recommended)** | [![Download](https://img.shields.io/badge/Download-Setup-2563eb?style=flat-square)](https://github.com/aljupcom/vcode/releases/latest/download/vcode-studio-setup.exe) |
-| **`vcode-studio.exe`** | Modern IDE (`v1.0.2`) | Standalone binary (used by in-app Auto-Updater; requires `WebView2Loader.dll`) | Portable / Auto-Updates | [![Download](https://img.shields.io/badge/Download-EXE-0ea5e9?style=flat-square)](https://github.com/aljupcom/vcode/releases/latest/download/vcode-studio.exe) |
-| **`WebView2Loader.dll`** | Runtime DLL (`v1.0.2`) | Microsoft WebView2 native loader (place next to portable `vcode-studio.exe`) | Portable setups | [![Download](https://img.shields.io/badge/Download-DLL-64748b?style=flat-square)](https://github.com/aljupcom/vcode/releases/latest/download/WebView2Loader.dll) |
+| **`vcode-studio-setup.exe`** | Modern IDE (`v1.0.3`) | Self-contained GUI Installer + `vcode-studio.exe` + `WebView2Loader.dll` + Uninstaller | **Most Users (Recommended)** | [![Download](https://img.shields.io/badge/Download-Setup-2563eb?style=flat-square)](https://github.com/aljupcom/vcode/releases/latest/download/vcode-studio-setup.exe) |
+| **`vcode-studio.exe`** | Modern IDE (`v1.0.3`) | Standalone binary (used by in-app Auto-Updater; requires `WebView2Loader.dll`) | Portable / Auto-Updates | [![Download](https://img.shields.io/badge/Download-EXE-0ea5e9?style=flat-square)](https://github.com/aljupcom/vcode/releases/latest/download/vcode-studio.exe) |
+| **`WebView2Loader.dll`** | Runtime DLL (`v1.0.3`) | Microsoft WebView2 native loader (place next to portable `vcode-studio.exe`) | Portable setups | [![Download](https://img.shields.io/badge/Download-DLL-64748b?style=flat-square)](https://github.com/aljupcom/vcode/releases/latest/download/WebView2Loader.dll) |
 | **`vcode-setup.exe`** | Classic IDE (`v0.7.2`) | Pure Rust `eframe`/`egui` single-binary IDE + GUI Installer/Uninstaller | Ultra-low RAM / Minimalist | [![Download](https://img.shields.io/badge/Download-Classic-10b981?style=flat-square)](https://github.com/aljupcom/vcode/releases/download/v1.0.0/vcode-setup.exe) |
 
 ---
@@ -82,7 +82,7 @@ flowchart LR
 
 | Capability | ⚡ `vcode Studio` (`vcode-studio/`) | 🪶 `vcode Classic` (`vcode/`) |
 | :--- | :---: | :---: |
-| **Current Version** | `v1.0.2` (`b635803`) | `v0.7.2` |
+| **Current Version** | `v1.0.3` (`99a024c`) | `v0.7.2` |
 | **Core Stack** | Rust + Tauri 2 + React 19 + TypeScript + Monaco | Pure Rust (`eframe`/`egui` + `syntect`) |
 | **Window Chrome** | Frameless Native Desktop Titlebar + Menus + `Ctrl+P` | Pure Native Immediate-Mode Window |
 | **Code Editor** | Full Monaco Editor (IntelliSense, Minimap, Folding, DiffEditor) | Custom Fast Rust Editor with 1:1 Arabic RTL Shaping |
@@ -167,7 +167,13 @@ cargo build --release --bin vcode-setup --features bundle-installer
 
 ## 📜 Changelog
 
-### `v1.0.2` (`b635803`) — 2026-12-01 (Latest)
+### `v1.0.3` (`99a024c`) — 2026-12-01 (Latest)
+> [!TIP]
+> **Full-IDE Live Theme Engine & 10 Built-In Themes**
+- **Fixed Theme Application Bug**: Removed hardcoded `theme="quantum-obsidian"` on `<Editor>` and added CSS variable surface mapping (`html[data-theme]`) so switching themes updates the entire IDE Chrome, Titlebar, Explorer, AI Chat, Terminal, Settings Modal, Monaco Editor, and DiffEditor instantaneously.
+- **6 New Distinctive Themes**: Added **Emerald Matrix**, **Cyberpunk Rose**, **Amber Forge**, **Nordic Frost**, **Dracula Pro**, and **Solarized Paper** (alongside **Quantum Obsidian**, **Neural Midnight**, **VS Code Dark+**, and **Clean Light**).
+
+### `v1.0.2` (`b635803`) — 2026-12-01
 > [!TIP]
 > **Unified Dynamic Versioning & Compact Header Update Pill**
 - **Single Source of Truth for App Version**: Added `src/version.ts` pulling `APP_VERSION` directly from `package.json`, eliminating all stale hardcoded `v1.0.0` strings across menus, settings, and dialogs.
