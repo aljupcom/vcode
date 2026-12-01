@@ -21,12 +21,15 @@ use std::os::windows::process::CommandExt;
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
 const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
+const BUILD_COMMIT: &str = env!("VCODE_BUILD_COMMIT");
 const GITHUB_REPO: &str = "aljupcom/vcode";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 struct UpdateCheckDto {
     current_version: String,
     latest_version: String,
+    current_commit: String,
+    latest_commit: String,
     update_available: bool,
     release_notes: String,
     download_url: String,
@@ -1222,95 +1225,145 @@ async fn check_for_updates() -> Result<UpdateCheckDto, String> {
                 .build(),
         );
 
-        // 1. Try GitHub Releases latest API first
-        let rel_url = format!("https://api.github.com/repos/{GITHUB_REPO}/releases/latest");
+        // Helper: fetch latest commit SHA from GitHub main branch (optional, non-fatal)
+        let fetch_main_commit = || -> String {
+            let url = format!("https://api.github.com/repos/{GITHUB_REPO}/commits/main");
+            agent
+                .get(&url)
+                .header("User-Agent", "vcode-studio-updater")
+                .header("Accept", "application/vnd.github+json")
+                .call()
+                .ok()
+                .and_then(|mut r| r.body_mut().read_json::<serde_json::Value>().ok())
+                .and_then(|v| {
+                    v.get("sha")
+                        .and_then(|s| s.as_str())
+                        .map(|s| s.chars().take(7).collect::<String>())
+                })
+                .unwrap_or_default()
+        };
+
+        let is_commit_newer = |latest_commit: &str| -> bool {
+            !latest_commit.is_empty()
+                && !BUILD_COMMIT.is_empty()
+                && BUILD_COMMIT != "unknown"
+                && !latest_commit.eq_ignore_ascii_case(BUILD_COMMIT)
+        };
+
+        // 1. Check cache-busted `latest.json` manifest in `main` (commit-linked & instant)
+        let now_secs = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map(|d| d.as_secs())
+            .unwrap_or(0);
+        let manifest_url = format!(
+            "https://raw.githubusercontent.com/{GITHUB_REPO}/main/latest.json?t={now_secs}"
+        );
         if let Ok(mut resp) = agent
-            .get(&rel_url)
+            .get(&manifest_url)
             .header("User-Agent", "vcode-studio-updater")
-            .header("Accept", "application/vnd.github+json")
+            .header("Cache-Control", "no-cache")
             .call()
         {
             if let Ok(v) = resp.body_mut().read_json::<serde_json::Value>() {
-                if let Some(tag) = v.get("tag_name").and_then(|t| t.as_str()) {
-                    let latest = tag.trim_start_matches('v').to_owned();
-                    let notes = v
-                        .get("body")
-                        .and_then(|b| b.as_str())
-                        .unwrap_or("New release available on GitHub.")
-                        .to_owned();
-                    let published = v
-                        .get("published_at")
-                        .and_then(|p| p.as_str())
-                        .unwrap_or("")
-                        .to_owned();
-                    let mut dl = v
-                        .get("html_url")
-                        .and_then(|u| u.as_str())
-                        .unwrap_or("")
-                        .to_owned();
-                    if let Some(assets) = v.get("assets").and_then(|a| a.as_array()) {
-                        for a in assets {
-                            let name = a.get("name").and_then(|n| n.as_str()).unwrap_or("");
-                            if name.eq_ignore_ascii_case("vcode-studio.exe") {
-                                if let Some(u) =
-                                    a.get("browser_download_url").and_then(|u| u.as_str())
-                                {
-                                    dl = u.to_owned();
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                    return Ok(UpdateCheckDto {
-                        current_version: APP_VERSION.to_owned(),
-                        update_available: is_newer_version(&latest, APP_VERSION),
-                        latest_version: latest,
-                        release_notes: notes,
-                        download_url: dl,
-                        published_at: published,
-                    });
+                let latest = v
+                    .get("version")
+                    .and_then(|x| x.as_str())
+                    .unwrap_or(APP_VERSION)
+                    .trim_start_matches('v')
+                    .to_owned();
+                let mut latest_commit = v
+                    .get("commit")
+                    .and_then(|x| x.as_str())
+                    .unwrap_or("")
+                    .trim()
+                    .to_owned();
+                if latest_commit.is_empty() {
+                    latest_commit = fetch_main_commit();
                 }
+                let notes = v
+                    .get("notes")
+                    .and_then(|x| x.as_str())
+                    .unwrap_or("Latest version of vcode Studio.")
+                    .to_owned();
+                let download_url = v
+                    .get("download_url")
+                    .and_then(|x| x.as_str())
+                    .unwrap_or("")
+                    .to_owned();
+                let published_at = v
+                    .get("published_at")
+                    .and_then(|x| x.as_str())
+                    .unwrap_or("")
+                    .to_owned();
+                let update_available =
+                    is_newer_version(&latest, APP_VERSION) || is_commit_newer(&latest_commit);
+                return Ok(UpdateCheckDto {
+                    current_version: APP_VERSION.to_owned(),
+                    latest_version: latest,
+                    current_commit: BUILD_COMMIT.to_owned(),
+                    latest_commit,
+                    update_available,
+                    release_notes: notes,
+                    download_url,
+                    published_at,
+                });
             }
         }
 
-        // 2. Fallback to `latest.json` manifest in the repository's `main` branch
-        let manifest_url =
-            format!("https://raw.githubusercontent.com/{GITHUB_REPO}/main/latest.json");
+        // 2. Fallback to GitHub Releases latest API
+        let rel_url = format!("https://api.github.com/repos/{GITHUB_REPO}/releases/latest");
         let mut resp = agent
-            .get(&manifest_url)
+            .get(&rel_url)
             .header("User-Agent", "vcode-studio-updater")
+            .header("Accept", "application/vnd.github+json")
             .call()
             .map_err(|e| format!("Could not reach update server: {e}"))?;
         let v: serde_json::Value = resp
             .body_mut()
             .read_json()
-            .map_err(|e| format!("Invalid latest.json manifest: {e}"))?;
+            .map_err(|e| format!("Invalid GitHub release payload: {e}"))?;
         let latest = v
-            .get("version")
-            .and_then(|x| x.as_str())
+            .get("tag_name")
+            .and_then(|t| t.as_str())
             .unwrap_or(APP_VERSION)
             .trim_start_matches('v')
             .to_owned();
+        let latest_commit = fetch_main_commit();
         let notes = v
-            .get("notes")
-            .and_then(|x| x.as_str())
-            .unwrap_or("Latest version of vcode Studio.")
-            .to_owned();
-        let download_url = v
-            .get("download_url")
-            .and_then(|x| x.as_str())
-            .unwrap_or("")
+            .get("body")
+            .and_then(|b| b.as_str())
+            .unwrap_or("New release available on GitHub.")
             .to_owned();
         let published_at = v
             .get("published_at")
-            .and_then(|x| x.as_str())
+            .and_then(|p| p.as_str())
             .unwrap_or("")
             .to_owned();
+        let mut download_url = v
+            .get("html_url")
+            .and_then(|u| u.as_str())
+            .unwrap_or("")
+            .to_owned();
+        if let Some(assets) = v.get("assets").and_then(|a| a.as_array()) {
+            for a in assets {
+                let name = a.get("name").and_then(|n| n.as_str()).unwrap_or("");
+                if name.eq_ignore_ascii_case("vcode-studio.exe") {
+                    if let Some(u) = a.get("browser_download_url").and_then(|u| u.as_str()) {
+                        download_url = u.to_owned();
+                        break;
+                    }
+                }
+            }
+        }
+        let update_available =
+            is_newer_version(&latest, APP_VERSION) || is_commit_newer(&latest_commit);
 
         Ok(UpdateCheckDto {
             current_version: APP_VERSION.to_owned(),
-            update_available: is_newer_version(&latest, APP_VERSION),
             latest_version: latest,
+            current_commit: BUILD_COMMIT.to_owned(),
+            latest_commit,
+            update_available,
             release_notes: notes,
             download_url,
             published_at,

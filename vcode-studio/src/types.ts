@@ -43,6 +43,8 @@ export interface SymbolDto {
 export interface UpdateCheckDto {
   current_version: string;
   latest_version: string;
+  current_commit: string;
+  latest_commit: string;
   update_available: boolean;
   release_notes: string;
   download_url: string;

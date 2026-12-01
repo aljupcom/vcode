@@ -519,8 +519,8 @@ export const SettingsModal: React.FC<Props> = ({
                         }`}
                       >
                         {updateInfo.update_available
-                          ? `New version v${updateInfo.latest_version} available!`
-                          : `You are up to date (v${updateInfo.current_version})`}
+                          ? `New update v${updateInfo.latest_version}${updateInfo.latest_commit ? ` (${updateInfo.latest_commit})` : ""} available!`
+                          : `You are up to date (v${updateInfo.current_version}${updateInfo.current_commit ? ` · ${updateInfo.current_commit}` : ""})`}
                       </span>
                       {updateInfo.published_at && (
                         <span className="text-[11px] font-mono text-slate-500">

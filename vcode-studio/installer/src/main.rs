@@ -1086,31 +1086,77 @@ fn update_user_path(dir: &Path, add: bool) -> Result<(), String> {
     run_ps(&ps)
 }
 
+fn run_reg(args: &[&str]) -> Result<(), String> {
+    let mut cmd = Command::new("reg.exe");
+    cmd.args(args);
+    #[cfg(windows)]
+    cmd.creation_flags(CREATE_NO_WINDOW);
+    let out = cmd
+        .output()
+        .map_err(|e| format!("Failed to launch reg.exe: {e}"))?;
+    if !out.status.success() {
+        let stderr = String::from_utf8_lossy(&out.stderr).trim().to_owned();
+        let stdout = String::from_utf8_lossy(&out.stdout).trim().to_owned();
+        let msg = if !stderr.is_empty() { stderr } else { stdout };
+        return Err(if msg.is_empty() {
+            format!("reg.exe exited with {}", out.status)
+        } else {
+            msg
+        });
+    }
+    Ok(())
+}
+
 fn set_context_menu(exe: &Path, enable: bool) -> Result<(), String> {
-    let exe_q = exe.display().to_string().replace('\'', "''");
-    let ps = if enable {
-        format!(
-            "$e = '{exe_q}'; foreach ($k in @('HKCU:\\Software\\Classes\\*\\shell\\vcodeStudio', 'HKCU:\\Software\\Classes\\Directory\\shell\\vcodeStudio', 'HKCU:\\Software\\Classes\\Directory\\Background\\shell\\vcodeStudio')) {{ New-Item -Path \"$k\\command\" -Force | Out-Null; Set-ItemProperty -Path $k -Name '(default)' -Value 'Open with vcode Studio'; Set-ItemProperty -Path $k -Name 'Icon' -Value \"$e,0\"; $arg = if ($k -like '*Background*') {{ '\"%V\"' }} else {{ '\"%1\"' }}; Set-ItemProperty -Path \"$k\\command\" -Name '(default)' -Value \"`\"$e`\" $arg\" }}"
-        )
+    let keys = [
+        (r"HKCU\Software\Classes\*\shell\vcodeStudio", "\"%1\""),
+        (r"HKCU\Software\Classes\Directory\shell\vcodeStudio", "\"%1\""),
+        (
+            r"HKCU\Software\Classes\Directory\Background\shell\vcodeStudio",
+            "\"%V\"",
+        ),
+    ];
+    if enable {
+        let exe_s = exe.display().to_string();
+        let icon_val = format!("{exe_s},0");
+        for (key, arg) in keys {
+            let cmd_key = format!(r"{key}\command");
+            let cmd_val = format!("\"{exe_s}\" {arg}");
+            run_reg(&["add", key, "/ve", "/t", "REG_SZ", "/d", "Open with vcode Studio", "/f"])?;
+            run_reg(&["add", key, "/v", "Icon", "/t", "REG_SZ", "/d", &icon_val, "/f"])?;
+            run_reg(&["add", &cmd_key, "/ve", "/t", "REG_SZ", "/d", &cmd_val, "/f"])?;
+        }
     } else {
-        "foreach ($k in @('HKCU:\\Software\\Classes\\*\\shell\\vcodeStudio', 'HKCU:\\Software\\Classes\\Directory\\shell\\vcodeStudio', 'HKCU:\\Software\\Classes\\Directory\\Background\\shell\\vcodeStudio')) { Remove-Item -Path $k -Recurse -Force -ErrorAction SilentlyContinue }".to_owned()
-    };
-    run_ps(&ps)
+        for (key, _) in keys {
+            let _ = run_reg(&["delete", key, "/f"]);
+        }
+    }
+    Ok(())
 }
 
 fn register_installed_app(dir: &Path, exe: &Path, uninst: &Path) -> Result<(), String> {
-    let q = |p: &Path| p.display().to_string().replace('\'', "''");
-    let ps = format!(
-        "$k = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\vcodeStudio'; New-Item -Path $k -Force | Out-Null; Set-ItemProperty -Path $k -Name 'DisplayName' -Value 'vcode Studio'; Set-ItemProperty -Path $k -Name 'DisplayVersion' -Value '{APP_VERSION}'; Set-ItemProperty -Path $k -Name 'Publisher' -Value 'vcode'; Set-ItemProperty -Path $k -Name 'InstallLocation' -Value '{}'; Set-ItemProperty -Path $k -Name 'DisplayIcon' -Value '{},0'; Set-ItemProperty -Path $k -Name 'UninstallString' -Value '\"{}\" --uninstall'; Set-ItemProperty -Path $k -Name 'NoModify' -Type DWord -Value 1; Set-ItemProperty -Path $k -Name 'NoRepair' -Type DWord -Value 1",
-        q(dir),
-        q(exe),
-        q(uninst)
-    );
-    run_ps(&ps)
+    let key = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\vcodeStudio";
+    let dir_s = dir.display().to_string();
+    let icon_val = format!("{},0", exe.display());
+    let uninst_val = format!("\"{}\" --uninstall", uninst.display());
+    run_reg(&["add", key, "/v", "DisplayName", "/t", "REG_SZ", "/d", "vcode Studio", "/f"])?;
+    run_reg(&["add", key, "/v", "DisplayVersion", "/t", "REG_SZ", "/d", APP_VERSION, "/f"])?;
+    run_reg(&["add", key, "/v", "Publisher", "/t", "REG_SZ", "/d", "vcode", "/f"])?;
+    run_reg(&["add", key, "/v", "InstallLocation", "/t", "REG_SZ", "/d", &dir_s, "/f"])?;
+    run_reg(&["add", key, "/v", "DisplayIcon", "/t", "REG_SZ", "/d", &icon_val, "/f"])?;
+    run_reg(&["add", key, "/v", "UninstallString", "/t", "REG_SZ", "/d", &uninst_val, "/f"])?;
+    run_reg(&["add", key, "/v", "NoModify", "/t", "REG_DWORD", "/d", "1", "/f"])?;
+    run_reg(&["add", key, "/v", "NoRepair", "/t", "REG_DWORD", "/d", "1", "/f"])?;
+    Ok(())
 }
 
 fn unregister_installed_app() -> Result<(), String> {
-    run_ps("Remove-Item -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\vcodeStudio' -Recurse -Force -ErrorAction SilentlyContinue")
+    let _ = run_reg(&[
+        "delete",
+        r"HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\vcodeStudio",
+        "/f",
+    ]);
+    Ok(())
 }
 
 fn schedule_self_delete(dir: &Path) {
