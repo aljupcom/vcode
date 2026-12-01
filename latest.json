@@ -2,5 +2,6 @@
   "version": "1.0.0",
   "published_at": "2026-12-01T22:00:00Z",
   "notes": "vcode Studio v1.0.0 — Native Rust (Tauri 2) + React 19 + Monaco Editor Desktop IDE with Real-Time SSE/WebSocket/Socket.IO v4 AI streaming, File:Line context chips, Markdown tables, Integrated PowerShell/CMD Terminal, Safe Vault snapshots, Project Memory, Workspace Cache, and Remote Auto-Updater.",
-  "download_url": "https://github.com/aljupcom/vcode/releases/latest/download/vcode-studio.exe"
+  "download_url": "https://github.com/aljupcom/vcode/releases/latest/download/vcode-studio.exe",
+  "installer_url": "https://github.com/aljupcom/vcode/releases/latest/download/vcode-studio-setup.exe"
 }
