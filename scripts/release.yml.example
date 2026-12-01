@@ -1,0 +1,41 @@
+name: Release vcode Studio
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build vcode Studio frontend
+        working-directory: vcode-studio
+        run: |
+          npm install
+          npm run build
+
+      - name: Build vcode Studio release binary
+        working-directory: vcode-studio/src-tauri
+        run: cargo build --release
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            vcode-studio/src-tauri/target/release/vcode-studio.exe
+            latest.json
+          generate_release_notes: true

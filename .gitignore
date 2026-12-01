@@ -1,0 +1,20 @@
+# Dependencies & Build Artifacts
+**/target/
+**/node_modules/
+vcode-studio/dist/
+vcode-studio/release/
+vcode/dist/
+**/*.pdb
+**/*.log
+.DS_Store
+Thumbs.db
+
+# Local-Only Agent Rules & Secrets (NEVER committed or pushed)
+agent-rules.local.md
+.agent-local/
+*.local.md
+*.local.json
+.env
+.env.*
+*.token
+*.pat
