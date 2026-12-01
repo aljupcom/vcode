@@ -5,8 +5,8 @@
 **Two purpose-built, ultra-fast native Windows IDEs powered by Rust, real-time multi-transport AI streaming, and zero-bloat architecture.**
 
 <p>
-  <a href="https://github.com/aljupcom/vcode/releases/tag/v1.0.1">
-    <img src="https://img.shields.io/badge/vcode_Studio-v1.0.1_(a6e5afa)-6366f1?style=for-the-badge&logo=rust&logoColor=white" alt="vcode Studio v1.0.1" />
+  <a href="https://github.com/aljupcom/vcode/releases/tag/v1.0.2">
+    <img src="https://img.shields.io/badge/vcode_Studio-v1.0.2_(b635803)-6366f1?style=for-the-badge&logo=rust&logoColor=white" alt="vcode Studio v1.0.2" />
   </a>
   <a href="https://github.com/aljupcom/vcode/releases/tag/v1.0.0">
     <img src="https://img.shields.io/badge/vcode_Classic-v0.7.2-0ea5e9?style=for-the-badge&logo=rust&logoColor=white" alt="vcode Classic v0.7.2" />
@@ -17,7 +17,7 @@
 
 <p>
   <a href="https://github.com/aljupcom/vcode/releases/latest/download/vcode-studio-setup.exe">
-    <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_vcode_Studio_Setup-v1.0.1_(30.3_MB)-2563eb?style=for-the-badge" alt="Download vcode Studio Setup" />
+    <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_vcode_Studio_Setup-v1.0.2_(30.3_MB)-2563eb?style=for-the-badge" alt="Download vcode Studio Setup" />
   </a>
   <a href="https://github.com/aljupcom/vcode/releases/latest">
     <img src="https://img.shields.io/badge/%F0%9F%9A%80_GitHub_Releases-Latest-1f2937?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Releases" />
@@ -34,16 +34,16 @@
 
 ---
 
-## 🚀 Latest Update — `v1.0.1` · Commit `a6e5afa` (2026-12-01)
+## 🚀 Latest Update — `v1.0.2` · Commit `b635803` (2026-12-01)
 
 > [!IMPORTANT]
-> **vcode Studio v1.0.1 (`a6e5afa`) is now live!** Fixes the installer 94% freeze during Windows Explorer context-menu registration (replaced PowerShell wildcard `*` registry path with instant native `reg.exe`), and links the **Instant Remote Auto-Updater** directly to Git commit SHAs with zero-delay launch checks.
+> **vcode Studio v1.0.2 (`b635803`) is now live!** Unifies the application version dynamically across the entire UI, shortens update-check labels, and adds a compact short-height **Update** pill in the header that appears only when a new update is available.
 
 | Release Asset | Edition | Included Payload | Recommended For | Download |
 | :--- | :--- | :--- | :--- | :---: |
-| **`vcode-studio-setup.exe`** | Modern IDE (`v1.0.1`) | Self-contained GUI Installer + `vcode-studio.exe` + `WebView2Loader.dll` + Uninstaller | **Most Users (Recommended)** | [![Download](https://img.shields.io/badge/Download-Setup-2563eb?style=flat-square)](https://github.com/aljupcom/vcode/releases/latest/download/vcode-studio-setup.exe) |
-| **`vcode-studio.exe`** | Modern IDE (`v1.0.1`) | Standalone binary (used by in-app Auto-Updater; requires `WebView2Loader.dll`) | Portable / Auto-Updates | [![Download](https://img.shields.io/badge/Download-EXE-0ea5e9?style=flat-square)](https://github.com/aljupcom/vcode/releases/latest/download/vcode-studio.exe) |
-| **`WebView2Loader.dll`** | Runtime DLL (`v1.0.1`) | Microsoft WebView2 native loader (place next to portable `vcode-studio.exe`) | Portable setups | [![Download](https://img.shields.io/badge/Download-DLL-64748b?style=flat-square)](https://github.com/aljupcom/vcode/releases/latest/download/WebView2Loader.dll) |
+| **`vcode-studio-setup.exe`** | Modern IDE (`v1.0.2`) | Self-contained GUI Installer + `vcode-studio.exe` + `WebView2Loader.dll` + Uninstaller | **Most Users (Recommended)** | [![Download](https://img.shields.io/badge/Download-Setup-2563eb?style=flat-square)](https://github.com/aljupcom/vcode/releases/latest/download/vcode-studio-setup.exe) |
+| **`vcode-studio.exe`** | Modern IDE (`v1.0.2`) | Standalone binary (used by in-app Auto-Updater; requires `WebView2Loader.dll`) | Portable / Auto-Updates | [![Download](https://img.shields.io/badge/Download-EXE-0ea5e9?style=flat-square)](https://github.com/aljupcom/vcode/releases/latest/download/vcode-studio.exe) |
+| **`WebView2Loader.dll`** | Runtime DLL (`v1.0.2`) | Microsoft WebView2 native loader (place next to portable `vcode-studio.exe`) | Portable setups | [![Download](https://img.shields.io/badge/Download-DLL-64748b?style=flat-square)](https://github.com/aljupcom/vcode/releases/latest/download/WebView2Loader.dll) |
 | **`vcode-setup.exe`** | Classic IDE (`v0.7.2`) | Pure Rust `eframe`/`egui` single-binary IDE + GUI Installer/Uninstaller | Ultra-low RAM / Minimalist | [![Download](https://img.shields.io/badge/Download-Classic-10b981?style=flat-square)](https://github.com/aljupcom/vcode/releases/download/v1.0.0/vcode-setup.exe) |
 
 ---
@@ -82,7 +82,7 @@ flowchart LR
 
 | Capability | ⚡ `vcode Studio` (`vcode-studio/`) | 🪶 `vcode Classic` (`vcode/`) |
 | :--- | :---: | :---: |
-| **Current Version** | `v1.0.1` (`a6e5afa`) | `v0.7.2` |
+| **Current Version** | `v1.0.2` (`b635803`) | `v0.7.2` |
 | **Core Stack** | Rust + Tauri 2 + React 19 + TypeScript + Monaco | Pure Rust (`eframe`/`egui` + `syntect`) |
 | **Window Chrome** | Frameless Native Desktop Titlebar + Menus + `Ctrl+P` | Pure Native Immediate-Mode Window |
 | **Code Editor** | Full Monaco Editor (IntelliSense, Minimap, Folding, DiffEditor) | Custom Fast Rust Editor with 1:1 Arabic RTL Shaping |
@@ -167,7 +167,14 @@ cargo build --release --bin vcode-setup --features bundle-installer
 
 ## 📜 Changelog
 
-### `v1.0.1` (`a6e5afa`) — 2026-12-01 (Latest)
+### `v1.0.2` (`b635803`) — 2026-12-01 (Latest)
+> [!TIP]
+> **Unified Dynamic Versioning & Compact Header Update Pill**
+- **Single Source of Truth for App Version**: Added `src/version.ts` pulling `APP_VERSION` directly from `package.json`, eliminating all stale hardcoded `v1.0.0` strings across menus, settings, and dialogs.
+- **Compact Header Update Button**: Refined the short-height (`h-5`) emerald Update pill in the titlebar, displayed exclusively when an update is available.
+- **Concise Update Labels**: Shortened update-check buttons and status text (`Check`, `Up to date`, `Install v...`).
+
+### `v1.0.1` (`a6e5afa`) — 2026-12-01
 > [!TIP]
 > **Installer Freeze Fix & Commit-Linked Auto-Updater**
 - **Fixed Installer 94% Freeze**: Replaced PowerShell wildcard `-Path` on `HKCU\Software\Classes\*\shell\vcodeStudio` with instant native `reg.exe` calls so context-menu and Installed Apps registration completes in milliseconds without hanging.

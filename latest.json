@@ -1,8 +1,8 @@
 {
-  "version": "1.0.1",
-  "commit": "a6e5afa",
-  "published_at": "2026-12-01T22:36:00Z",
-  "notes": "vcode Studio v1.0.1 (commit a6e5afa) — Fixed installer 94% freeze on Windows Explorer context-menu registration by switching to native reg.exe; linked remote auto-updater to Git commit SHA with immediate zero-delay check on app launch.",
+  "version": "1.0.2",
+  "commit": "b635803",
+  "published_at": "2026-12-01T22:43:00Z",
+  "notes": "vcode Studio v1.0.2 (commit b635803) — Unified app version dynamically from package.json across the entire UI (no stale hardcoded versions), shortened update-check labels, and refined the compact short-height Header Update button (shown only when an update is available).",
   "download_url": "https://github.com/aljupcom/vcode/releases/latest/download/vcode-studio.exe",
   "installer_url": "https://github.com/aljupcom/vcode/releases/latest/download/vcode-studio-setup.exe"
 }
