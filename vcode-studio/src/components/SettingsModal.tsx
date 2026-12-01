@@ -12,44 +12,10 @@ import {
   X,
 } from "lucide-react";
 import { StudioSettings, UpdateCheckDto } from "../types";
+import { STUDIO_THEMES } from "../themes";
 import { APP_VERSION } from "../version";
 
 type Category = "appearance" | "editor" | "ai" | "terminal" | "updates" | "shortcuts";
-
-const THEME_CARDS = [
-  {
-    id: "quantum-obsidian",
-    name: "Quantum Obsidian",
-    desc: "Deep obsidian with electric cyan",
-    bg: "#090C12",
-    panel: "#0E121B",
-    accent: "#38BDF8",
-  },
-  {
-    id: "neural-midnight",
-    name: "Neural Midnight",
-    desc: "Indigo dark with violet neural glow",
-    bg: "#0D0B16",
-    panel: "#131022",
-    accent: "#A78BFA",
-  },
-  {
-    id: "vscode-dark",
-    name: "VS Code Dark+",
-    desc: "Classic Microsoft dark palette",
-    bg: "#1E1E1E",
-    panel: "#181818",
-    accent: "#0078D4",
-  },
-  {
-    id: "clean-light",
-    name: "Clean Light",
-    desc: "Crisp daylight studio theme",
-    bg: "#FFFFFF",
-    panel: "#F3F4F6",
-    accent: "#0284C7",
-  },
-];
 
 const PROVIDER_PRESETS = [
   {
@@ -207,7 +173,7 @@ export const SettingsModal: React.FC<Props> = ({
                 <div>
                   <h3 className="text-sm font-semibold text-white mb-3">Color Theme</h3>
                   <div className="grid grid-cols-2 gap-3">
-                    {THEME_CARDS.map((t) => {
+                    {STUDIO_THEMES.map((t) => {
                       const active = draft.theme === t.id;
                       return (
                         <button
@@ -219,19 +185,24 @@ export const SettingsModal: React.FC<Props> = ({
                               : "border-[#1E2636] bg-[#121725] hover:border-slate-600"
                           }`}
                         >
-                          <div className="flex items-center gap-2 mb-2">
-                            <span
-                              className="w-4 h-4 rounded-full border border-white/20"
-                              style={{ background: t.bg }}
-                            />
-                            <span
-                              className="w-4 h-4 rounded-full border border-white/20"
-                              style={{ background: t.panel }}
-                            />
-                            <span
-                              className="w-4 h-4 rounded-full"
-                              style={{ background: t.accent }}
-                            />
+                          <div className="flex items-center justify-between gap-2 mb-2">
+                            <div className="flex items-center gap-1.5">
+                              <span
+                                className="w-4 h-4 rounded-full border border-white/20"
+                                style={{ background: t.bg }}
+                              />
+                              <span
+                                className="w-4 h-4 rounded-full border border-white/20"
+                                style={{ background: t.panel }}
+                              />
+                              <span
+                                className="w-4 h-4 rounded-full"
+                                style={{ background: t.accent }}
+                              />
+                            </div>
+                            <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded border border-[#1E2636] text-slate-400">
+                              {t.mode}
+                            </span>
                           </div>
                           <div className="text-[13px] font-semibold text-white">{t.name}</div>
                           <div className="text-[11px] text-slate-400 mt-0.5">{t.desc}</div>

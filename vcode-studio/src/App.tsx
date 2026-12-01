@@ -3,7 +3,9 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import Editor, { DiffEditor, OnMount } from "@monaco-editor/react";
+import * as monaco from "monaco-editor";
 import type * as monacoType from "monaco-editor";
+import { applyThemeToDocument, getMonacoThemeId } from "./themes";
 import {
   ArrowUp,
   ChevronDown,
@@ -437,16 +439,12 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [activeTab?.path, activeTab?.content]);
 
-  // Live Monaco Theme Switching
+  // Live Full-IDE + Monaco Theme Switching (works immediately even before opening a file)
   useEffect(() => {
-    if (!monacoRef.current) return;
-    const target =
-      settings.theme === "clean-light"
-        ? "vs"
-        : settings.theme === "vscode-dark"
-        ? "vs-dark"
-        : settings.theme;
-    monacoRef.current.editor.setTheme(target);
+    applyThemeToDocument(settings.theme);
+    const target = getMonacoThemeId(settings.theme);
+    monaco.editor.setTheme(target);
+    monacoRef.current?.editor.setTheme(target);
   }, [settings.theme]);
 
   const openCommandPalette = useCallback(
@@ -696,12 +694,7 @@ export default function App() {
         "editorCursor.foreground": "#A78BFA",
       },
     });
-    const initTheme =
-      settings.theme === "clean-light"
-        ? "vs"
-        : settings.theme === "vscode-dark"
-        ? "vs-dark"
-        : settings.theme;
+    const initTheme = getMonacoThemeId(settings.theme);
     monaco.editor.setTheme(initTheme);
 
     editor.onDidChangeCursorPosition((ev) => {
@@ -1890,13 +1883,7 @@ export default function App() {
                     original={diffProposal.original}
                     modified={diffProposal.proposed}
                     language={detectLanguage(diffProposal.path)}
-                    theme={
-                      settings.theme === "clean-light"
-                        ? "vs"
-                        : settings.theme === "vscode-dark"
-                        ? "vs-dark"
-                        : settings.theme
-                    }
+                    theme={getMonacoThemeId(settings.theme)}
                     options={{
                       readOnly: true,
                       fontSize: settings.font_size,
@@ -1912,7 +1899,7 @@ export default function App() {
                 path={activeTab.path}
                 value={activeTab.content}
                 language={activeTab.language}
-                theme="quantum-obsidian"
+                theme={getMonacoThemeId(settings.theme)}
                 onMount={handleEditorMount}
                 onChange={(val) => {
                   const nextVal = val ?? "";

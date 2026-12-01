@@ -1,6 +1,6 @@
 [package]
 name = "vcode-studio"
-version = "1.0.2"
+version = "1.0.3"
 edition = "2024"
 description = "vcode Studio — Superintelligence Native Rust + React IDE"
 

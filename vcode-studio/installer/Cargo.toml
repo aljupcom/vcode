@@ -1,6 +1,6 @@
 [package]
 name = "vcode-studio-setup"
-version = "1.0.2"
+version = "1.0.3"
 edition = "2024"
 description = "Self-contained native Windows GUI installer & uninstaller for vcode Studio"
 
