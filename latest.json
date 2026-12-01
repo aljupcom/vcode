@@ -1,7 +1,8 @@
 {
-  "version": "1.0.0",
-  "published_at": "2026-12-01T22:00:00Z",
-  "notes": "vcode Studio v1.0.0 — Native Rust (Tauri 2) + React 19 + Monaco Editor Desktop IDE with Real-Time SSE/WebSocket/Socket.IO v4 AI streaming, File:Line context chips, Markdown tables, Integrated PowerShell/CMD Terminal, Safe Vault snapshots, Project Memory, Workspace Cache, and Remote Auto-Updater.",
+  "version": "1.0.1",
+  "commit": "a6e5afa",
+  "published_at": "2026-12-01T22:36:00Z",
+  "notes": "vcode Studio v1.0.1 (commit a6e5afa) — Fixed installer 94% freeze on Windows Explorer context-menu registration by switching to native reg.exe; linked remote auto-updater to Git commit SHA with immediate zero-delay check on app launch.",
   "download_url": "https://github.com/aljupcom/vcode/releases/latest/download/vcode-studio.exe",
   "installer_url": "https://github.com/aljupcom/vcode/releases/latest/download/vcode-studio-setup.exe"
 }
